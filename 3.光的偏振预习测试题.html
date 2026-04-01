@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>光的偏振预习小测</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            max-width: 800px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .question {
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            background: #f8f9fa;
+        }
+        .q-title {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .options {
+            margin-left: 20px;
+        }
+        .option {
+            margin: 8px 0;
+            cursor: pointer;
+        }
+        .result {
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+        .correct {
+            color: #27ae60;
+        }
+        .wrong {
+            color: #e74c3c;
+        }
+        .analysis {
+            margin-top: 5px;
+            color: #7f8c8d;
+            font-size: 14px;
+            display: none; /* 默认隐藏 */
+        }
+        .blank-question {
+            margin: 15px 0;
+        }
+        .blank-input {
+            width: 100px;
+            padding: 5px;
+            margin: 0 5px;
+            border: 1px solid #bdc3c7;
+            border-radius: 4px;
+        }
+        .btn-submit {
+            display: block;
+            margin: 30px auto;
+            padding: 12px 30px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .btn-submit:hover {
+            background: #2980b9;
+        }
+        .score {
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #e67e22;
+            margin-top: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>光的偏振特性研究-预习小测</h2>
+        
+        <!-- 单选题 -->
+        <div class="question">
+            <div class="q-title">1. 下列哪种光不属于偏振光？（）</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(1, 'C', this)">A. 线偏振光</div>
+                <div class="option" onclick="checkAnswer(1, 'C', this)">B. 椭圆偏振光</div>
+                <div class="option" onclick="checkAnswer(1, 'C', this)">C. 自然光</div>
+                <div class="option" onclick="checkAnswer(1, 'C', this)">D. 部分偏振光</div>
+            </div>
+            <div class="result" id="res1"></div>
+            <div class="analysis" id="ana1">解析：自然光电矢量在空间各方向分布均匀，无偏振性，其余均为偏振光范畴。</div>
+        </div>
+
+        <div class="question">
+            <div class="q-title">2. 马吕斯定律的正确表达式为（）</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(2, 'A', this)">A. Iθ=I0cos²θ</div>
+                <div class="option" onclick="checkAnswer(2, 'A', this)">B. Iθ=I0sin²θ</div>
+                <div class="option" onclick="checkAnswer(2, 'A', this)">C. n=tanθB</div>
+                <div class="option" onclick="checkAnswer(2, 'A', this)">D. δ=2π(no-ne)d/λ</div>
+            </div>
+            <div class="result" id="res2"></div>
+            <div class="analysis" id="ana2">解析：马吕斯定律描述线偏振光通过检偏器后的光强变化，θ为入射光与检偏器偏振化方向的夹角。</div>
+        </div>
+
+        <div class="question">
+            <div class="q-title">3. 布儒斯特角的计算公式为（空气折射率n1=1）（）</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(3, 'C', this)">A. θB=arcsin(n2/n1)</div>
+                <div class="option" onclick="checkAnswer(3, 'C', this)">B. θB=arccos(n2/n1)</div>
+                <div class="option" onclick="checkAnswer(3, 'C', this)">C. θB=arctan(n2/n1)</div>
+                <div class="option" onclick="checkAnswer(3, 'C', this)">D. θB=arccot(n2/n1)</div>
+            </div>
+            <div class="result" id="res3"></div>
+            <div class="analysis" id="ana3">解析：布儒斯特角满足反射光为纯线偏振光，且此时入射角与折射角之和为90°，推导得该公式。</div>
+        </div>
+
+        <div class="question">
+            <div class="q-title">4. 1/4波片能使o光和e光产生的相位差为（k=0时）（）</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(4, 'B', this)">A. π</div>
+                <div class="option" onclick="checkAnswer(4, 'B', this)">B. π/2</div>
+                <div class="option" onclick="checkAnswer(4, 'B', this)">C. 2π</div>
+                <div class="option" onclick="checkAnswer(4, 'B', this)">D. 3π/2</div>
+            </div>
+            <div class="result" id="res4"></div>
+            <div class="analysis" id="ana4">解析：1/4波片相位差δ=(2k+1)π/2，k=0时为π/2；1/2波片为π，全波片为2π。</div>
+        </div>
+
+        <div class="question">
+            <div class="q-title">5. 下列哪种方法不能直接产生线偏振光？（）</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(5, 'D', this)">A. 偏振片起偏</div>
+                <div class="option" onclick="checkAnswer(5, 'D', this)">B. 布儒斯特角反射</div>
+                <div class="option" onclick="checkAnswer(5, 'D', this)">C. 尼科耳棱镜起偏</div>
+                <div class="option" onclick="checkAnswer(5, 'D', this)">D. 自然光直接通过玻璃片</div>
+            </div>
+            <div class="result" id="res5"></div>
+            <div class="analysis" id="ana5">解析：自然光需以布儒斯特角入射玻璃片堆经多次折射才能产生线偏振光，直接通过单块玻璃片仅为部分偏振光。</div>
+        </div>
+
+        <div class="question">
+            <div class="q-title">6. 当起偏器与检偏器的偏振化方向正交时，透射光强为（）</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(6, 'A', this)">A. 最小（近似为0）</div>
+                <div class="option" onclick="checkAnswer(6, 'A', this)">B. 最大</div>
+                <div class="option" onclick="checkAnswer(6, 'A', this)">C. 入射光强的1/2</div>
+                <div class="option" onclick="checkAnswer(6, 'A', this)">D. 不确定</div>
+            </div>
+            <div class="result" id="res6"></div>
+            <div class="analysis" id="ana6">解析：正交时θ=90°，cos90°=0，理想状态下光强为0；实际因器件非理想，仅有微弱杂散光。</div>
+        </div>
+
+        <div class="question">
+            <div class="q-title">7. 线偏振光通过1/2波片后，其偏振态为（）</div>
+            <div class="options">
+                <div class="option" onclick="checkAnswer(7, 'A', this)">A. 仍为线偏振光，振动面转过2α</div>
+                <div class="option" onclick="checkAnswer(7, 'A', this)">B. 椭圆偏振光</div>
+                <div class="option" onclick="checkAnswer(7, 'A', this)">C. 圆偏振光</div>
+                <div class="option" onclick="checkAnswer(7, 'A', this)">D. 自然光</div>
+            </div>
+            <div class="result" id="res7"></div>
+            <div class="analysis" id="ana7">解析：1/2波片仅改变线偏振光的振动方向，α为入射光振动方向与波片光轴的夹角，不改变偏振类型。</div>
+        </div>
+
+        <!-- 填空题 -->
+        <h3 style="color:#3498db;">填空题</h3>
+        <div class="question blank-question">
+            <div class="q-title">1. 光的偏振现象直接证明了光波是________（横波/纵波）。</div>
+            <input type="text" class="blank-input" id="blank1">
+            <button onclick="checkBlank(1, '横波')">提交</button>
+            <div class="result" id="res8"></div>
+            <div class="analysis" id="ana8">解析：横波的振动方向与传播方向垂直，偏振是横波的特有属性，纵波无偏振现象。</div>
+        </div>
+
+        <div class="question blank-question">
+            <div class="q-title">2. 偏振光实验中，用于检测光的偏振状态的器件称为________，其与起偏器可通用。</div>
+            <input type="text" class="blank-input" id="blank2">
+            <button onclick="checkBlank(2, '检偏器')">提交</button>
+            <div class="result" id="res9"></div>
+            <div class="analysis" id="ana9">解析：能产生偏振光的器件均可作为检偏器，核心为识别偏振光的振动方向。</div>
+        </div>
+
+        <div class="question blank-question">
+            <div class="q-title">3. 利用布儒斯特角测量介质折射率时，空气的折射率近似取________。</div>
+            <input type="text" class="blank-input" id="blank3">
+            <button onclick="checkBlank(3, '1')">提交</button>
+            <div class="result" id="res10"></div>
+            <div class="analysis" id="ana10">解析：空气的折射率n≈1.0003，实验中为简化计算，近似取1。</div>
+        </div>
+
+        <button class="btn-submit" onclick="calculateScore()">提交全部答案</button>
+        <div class="score" id="score"></div>
+    </div>
+
+    <script>
+        let score = 0;
+        const totalScore = 20;
+
+        // 单选题判断
+        function checkAnswer(qNum, correctAns, selectedOption) {
+            const res = document.getElementById(`res${qNum}`);
+            const ana = document.getElementById(`ana${qNum}`);
+            const options = selectedOption.parentElement.children;
+            
+            // 重置选项样式
+            for(let opt of options) {
+                opt.style.color = "#2c3e50";
+                opt.style.fontWeight = "normal";
+            }
+            
+            if(selectedOption.innerText.startsWith(correctAns)) {
+                res.innerHTML = "✓ 回答正确";
+                res.className = "result correct";
+                selectedOption.style.color = "#27ae60";
+                selectedOption.style.fontWeight = "bold";
+                score += 2;
+            } else {
+                res.innerHTML = "✗ 回答错误，正确答案：" + correctAns;
+                res.className = "result wrong";
+                selectedOption.style.color = "#e74c3c";
+                // 标红正确答案
+                for(let opt of options) {
+                    if(opt.innerText.startsWith(correctAns)) {
+                        opt.style.color = "#27ae60";
+                        opt.style.fontWeight = "bold";
+                    }
+                }
+            }
+            res.style.display = "block";
+            ana.style.display = "block"; // 答完显示解析
+        }
+
+        // 填空题判断
+        function checkBlank(qNum, correctAns) {
+            const input = document.getElementById(`blank${qNum}`);
+            const res = document.getElementById(`res${qNum+7}`);
+            const ana = document.getElementById(`ana${qNum+7}`);
+            
+            if(input.value.trim() === correctAns) {
+                res.innerHTML = "✓ 回答正确";
+                res.className = "result correct";
+                score += 2;
+            } else {
+                res.innerHTML = "✗ 回答错误，正确答案：" + correctAns;
+                res.className = "result wrong";
+            }
+            res.style.display = "block";
+            ana.style.display = "block"; // 答完显示解析
+        }
+
+        // 计算总分
+        function calculateScore() {
+            const scoreDiv = document.getElementById("score");
+            scoreDiv.innerHTML = `本次得分：${score}分，总分：${totalScore}分，及格分：16分`;
+            scoreDiv.style.display = "block";
+        }
+    </script>
+</body>
+</html>
